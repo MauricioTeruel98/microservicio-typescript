@@ -1,0 +1,41 @@
+{
+  "name": "microservicios-typescript",
+  "version": "1.0.0",
+  "description": "Proyecto de aprendizaje de microservicios con TypeScript",
+  "main": "index.js",
+  "scripts": {
+    "build": "npm run build:gateway && npm run build:users && npm run build:products && npm run build:auth",
+    "build:gateway": "cd gateway && npm run build",
+    "build:users": "cd services/users && npm run build",
+    "build:products": "cd services/products && npm run build",
+    "build:auth": "cd services/auth && npm run build",
+    "start": "concurrently \"npm run start:gateway\" \"npm run start:users\" \"npm run start:products\" \"npm run start:auth\"",
+    "start:gateway": "cd gateway && npm start",
+    "start:users": "cd services/users && npm start",
+    "start:products": "cd services/products && npm start",
+    "start:auth": "cd services/auth && npm start",
+    "dev": "concurrently \"npm run dev:gateway\" \"npm run dev:users\" \"npm run dev:products\" \"npm run dev:auth\" \"npm run dev:frontend\"",
+    "dev:gateway": "cd gateway && npm run dev",
+    "dev:users": "cd services/users && npm run dev",
+    "dev:products": "cd services/products && npm run dev",
+    "dev:auth": "cd services/auth && npm run dev",
+    "dev:frontend": "cd frontend && npm start",
+    "install:all": "npm install && cd gateway && npm install && cd ../services/users && npm install && cd ../products && npm install && cd ../auth && npm install && cd ../frontend && npm install",
+    "test": "node test-api.js"
+  },
+  "keywords": [
+    "microservicios",
+    "typescript",
+    "nodejs",
+    "express"
+  ],
+  "author": "Tu Nombre",
+  "license": "MIT",
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  },
+  "dependencies": {
+    "axios": "^1.6.2",
+    "node-fetch": "^3.3.2"
+  }
+}

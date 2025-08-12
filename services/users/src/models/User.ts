@@ -1,0 +1,19 @@
+export interface User {
+  id: string;
+  name: string;
+  email: string;
+  age: number;
+  createdAt: string;
+}
+
+export interface CreateUserRequest {
+  name: string;
+  email: string;
+  age: number;
+}
+
+export interface UpdateUserRequest {
+  name?: string;
+  email?: string;
+  age?: number;
+} 

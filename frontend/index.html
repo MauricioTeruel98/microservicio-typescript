@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Microservicios - Gestión de Usuarios y Productos</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1><i class="fas fa-microchip"></i> Microservicios Dashboard</h1>
+            <p>Gestión de Usuarios y Productos</p>
+            <div id="user-info" class="user-info hidden">
+                <span id="user-role-badge" class="role-badge"></span>
+                <span id="user-email-display"></span>
+            </div>
+        </header>
+
+        <!-- Navigation -->
+        <nav class="nav">
+            <!-- Admin Navigation -->
+            <div id="admin-nav" class="nav-group hidden">
+                <button class="nav-btn active" data-tab="users">
+                    <i class="fas fa-users"></i> Usuarios
+                </button>
+                <button class="nav-btn" data-tab="products">
+                    <i class="fas fa-box"></i> Productos
+                </button>
+            </div>
+            
+            <!-- User Navigation -->
+            <div id="user-nav" class="nav-group hidden">
+                <button class="nav-btn active" data-tab="products-cards">
+                    <i class="fas fa-th-large"></i> Catálogo
+                </button>
+            </div>
+            
+            <div class="auth-buttons">
+                <button id="login-btn" class="btn btn-outline">
+                    <i class="fas fa-sign-in-alt"></i> Iniciar Sesión
+                </button>
+                <button id="logout-btn" class="btn btn-outline hidden">
+                    <i class="fas fa-sign-out-alt"></i> Cerrar Sesión
+                </button>
+            </div>
+        </nav>
+
+        <!-- Users Section (Admin Only) -->
+        <section id="users-section" class="content-section">
+            <div class="section-header">
+                <h2><i class="fas fa-users"></i> Gestión de Usuarios</h2>
+                <button class="btn btn-primary" onclick="showUserForm()">
+                    <i class="fas fa-plus"></i> Nuevo Usuario
+                </button>
+            </div>
+
+            <!-- User Form Modal -->
+            <div id="user-modal" class="modal">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h3 id="user-modal-title">Nuevo Usuario</h3>
+                        <span class="close" onclick="closeUserModal()">&times;</span>
+                    </div>
+                    <form id="user-form" class="form">
+                        <input type="hidden" id="user-id" name="id">
+                        <div class="form-group">
+                            <label for="user-name">Nombre:</label>
+                            <input type="text" id="user-name" name="name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="user-email">Email:</label>
+                            <input type="email" id="user-email" name="email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="user-age">Edad:</label>
+                            <input type="number" id="user-age" name="age" min="0" max="150" required>
+                        </div>
+                        <div class="form-actions">
+                            <button type="button" class="btn btn-secondary" onclick="closeUserModal()">Cancelar</button>
+                            <button type="submit" class="btn btn-primary">Guardar</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Users Table -->
+            <div class="table-container">
+                <table id="users-table" class="table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Nombre</th>
+                            <th>Email</th>
+                            <th>Edad</th>
+                            <th>Fecha Creación</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody id="users-tbody">
+                        <!-- Users will be loaded here -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Products Section (Admin Only) -->
+        <section id="products-section" class="content-section">
+            <div class="section-header">
+                <h2><i class="fas fa-box"></i> Gestión de Productos</h2>
+                <button class="btn btn-primary" onclick="showProductForm()">
+                    <i class="fas fa-plus"></i> Nuevo Producto
+                </button>
+            </div>
+
+            <!-- Product Form Modal -->
+            <div id="product-modal" class="modal">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h3 id="product-modal-title">Nuevo Producto</h3>
+                        <span class="close" onclick="closeProductModal()">&times;</span>
+                    </div>
+                    <form id="product-form" class="form">
+                        <input type="hidden" id="product-id" name="id">
+                        <div class="form-group">
+                            <label for="product-name">Nombre:</label>
+                            <input type="text" id="product-name" name="name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="product-price">Precio:</label>
+                            <input type="number" id="product-price" name="price" step="0.01" min="0" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="product-description">Descripción:</label>
+                            <textarea id="product-description" name="description" required></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label for="product-category">Categoría:</label>
+                            <input type="text" id="product-category" name="category" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="product-stock">Stock:</label>
+                            <input type="number" id="product-stock" name="stock" min="0" required>
+                        </div>
+                        <div class="form-actions">
+                            <button type="button" class="btn btn-secondary" onclick="closeProductModal()">Cancelar</button>
+                            <button type="submit" class="btn btn-primary">Guardar</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Products Table -->
+            <div class="table-container">
+                <table id="products-table" class="table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Nombre</th>
+                            <th>Precio</th>
+                            <th>Categoría</th>
+                            <th>Stock</th>
+                            <th>Descripción</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody id="products-tbody">
+                        <!-- Products will be loaded here -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Products Cards Section (User View) -->
+        <section id="products-cards-section" class="content-section">
+            <div class="section-header">
+                <h2><i class="fas fa-th-large"></i> Catálogo de Productos</h2>
+                <div class="filters">
+                    <select id="category-filter" class="filter-select">
+                        <option value="">Todas las categorías</option>
+                    </select>
+                    <input type="text" id="search-filter" class="filter-input" placeholder="Buscar productos...">
+                </div>
+            </div>
+
+            <!-- Products Cards Grid -->
+            <div id="products-cards-grid" class="products-grid">
+                <!-- Products cards will be loaded here -->
+            </div>
+        </section>
+
+        <!-- Loading Spinner -->
+        <div id="loading" class="loading hidden">
+            <div class="spinner"></div>
+            <p>Cargando...</p>
+        </div>
+
+        <!-- Login Modal -->
+        <div id="login-modal" class="modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3 id="login-modal-title">Iniciar Sesión</h3>
+                    <span class="close" onclick="closeLoginModal()">&times;</span>
+                </div>
+                <div class="auth-tabs">
+                    <button class="auth-tab active" data-tab="login">Iniciar Sesión</button>
+                    <button class="auth-tab" data-tab="register">Registrarse</button>
+                </div>
+                
+                <!-- Login Form -->
+                <form id="login-form" class="form auth-form">
+                    <div class="form-group">
+                        <label for="login-email">Email:</label>
+                        <input type="email" id="login-email" name="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="login-password">Contraseña:</label>
+                        <input type="password" id="login-password" name="password" required>
+                    </div>
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary">Iniciar Sesión</button>
+                    </div>
+                </form>
+
+                <!-- Register Form -->
+                <form id="register-form" class="form auth-form hidden">
+                    <div class="form-group">
+                        <label for="register-email">Email:</label>
+                        <input type="email" id="register-email" name="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="register-password">Contraseña:</label>
+                        <input type="password" id="register-password" name="password" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="register-confirm-password">Confirmar Contraseña:</label>
+                        <input type="password" id="register-confirm-password" name="confirmPassword" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="register-user-id">ID de Usuario:</label>
+                        <input type="text" id="register-user-id" name="userId" placeholder="Ej: 4" required>
+                        <small>ID del usuario existente en el sistema</small>
+                    </div>
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary">Registrarse</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Toast Notifications -->
+        <div id="toast-container" class="toast-container"></div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html> 

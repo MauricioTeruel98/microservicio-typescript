@@ -1,0 +1,47 @@
+[
+  {
+    "id": "1",
+    "name": "Laptop Gaming Pro",
+    "price": 1299.99,
+    "description": "Laptop de alto rendimiento para gaming y desarrollo",
+    "category": "Electrónicos",
+    "stock": 15,
+    "createdAt": "2024-01-10T08:00:00Z"
+  },
+  {
+    "id": "2",
+    "name": "Mouse Inalámbrico",
+    "price": 49.99,
+    "description": "Mouse ergonómico con sensor de alta precisión",
+    "category": "Accesorios",
+    "stock": 50,
+    "createdAt": "2024-01-12T11:30:00Z"
+  },
+  {
+    "id": "3",
+    "name": "Teclado Mecánico",
+    "price": 89.99,
+    "description": "Teclado mecánico con switches Cherry MX",
+    "category": "Accesorios",
+    "stock": 25,
+    "createdAt": "2024-01-14T16:45:00Z"
+  },
+  {
+    "id": "4",
+    "name": "Iphone 13",
+    "price": 570,
+    "description": "Telefono celular",
+    "category": "Electronica",
+    "stock": 1,
+    "createdAt": "2025-07-16T23:30:22.110Z"
+  },
+  {
+    "id": "5",
+    "name": "Juan",
+    "price": 88888888888,
+    "description": "Un caballo llamado Juan",
+    "category": "Juan",
+    "stock": 1,
+    "createdAt": "2025-07-17T00:00:16.920Z"
+  }
+]
